@@ -10,19 +10,15 @@ import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import base.BaseClass;
 import io.github.bonigarcia.wdm.WebDriverManager;
 
-public class LoginTestNegative 
+public class LoginTestNegative extends BaseClass
 {
 
 	@Test
 	public void LoginFlow()
 	{
-		WebDriverManager.chromedriver().setup();
-		
-		WebDriver driver = new ChromeDriver();
-		
-		driver.navigate().to("https://indiataxcalculator.in/interest-calculator");
 		
 		driver.findElement(By.cssSelector("#principal")).sendKeys("1700000");
 		

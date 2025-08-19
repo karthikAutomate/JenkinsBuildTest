@@ -16,33 +16,34 @@ import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 
-public class Listeners implements ITestListener
+import base.BaseClass;
+
+public class Listeners implements ITestListener, IRetryAnalyzer,IAnnotationTransformer
 {
 	public ExtentSparkReporter sparkReport;
 	public ExtentReports extent;
 	public ExtentTest test;
 	
-
-/*	@Override
-	public boolean retry(ITestResult result) 
-	{
-		int count=1;
-		int maxRetryCount=3;
-		
-		if(count<maxRetryCount)
-		{
-			count++;
-			return true;
-		}
-		return false;
-	}
+	private int retryCount = 0;
+    private static final int maxRetryCount = 3;
 	
-	public void transform(ITestAnnotation annotation,Class classtest,Constructor constr, Method testmethod)
+	 @Override
+	    public boolean retry(ITestResult result) 
+	 {
+	        if (retryCount < maxRetryCount) {
+	            retryCount++;
+	            System.out.println("Retrying test: " + result.getName() + " | Retry count: " + retryCount);
+	            return true;
+	        }
+	        return false;
+	    }
+	
+   public void transform(ITestAnnotation annotation,Class classtest,Constructor constr, Method testmethod)
 	{
 		annotation.setRetryAnalyzer(Listeners.class);
 	}
 	
-	*/
+	
 	public void onStart(ITestContext context)
 	{
 		sparkReport = new ExtentSparkReporter("./reports/testResults.html");
@@ -75,6 +76,10 @@ public class Listeners implements ITestListener
 	{
 		test = extent.createTest(result.getName());
 		test.log(Status.FAIL, "Test case is failed" + result.getName());
+		
+		BaseClass cl = new BaseClass();
+		String capturesScreen = cl.capturesScreen(result.getName());
+		test.addScreenCaptureFromPath(capturesScreen);
 	}
 	
 	public void onTestSkipped(ITestResult result)

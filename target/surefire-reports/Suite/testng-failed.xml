@@ -8,6 +8,8 @@
     <classes>
       <class name="practicepkg.LoginTestNegative">
         <methods>
+          <include name="setBrowser"/>
+          <include name="tearDown"/>
           <include name="LoginFlow"/>
         </methods>
       </class> <!-- practicepkg.LoginTestNegative -->
